@@ -44,7 +44,7 @@ const ogImage = new URL('/images/hero-bench.jpg', Astro.site).href;
           "@type":"HealthAndBeautyBusiness", "@id": site.url + "/#business", name:"PTPN Personal Training", alternateName:"PTPN Be fit",
           url: site.url, email: site.email, telephone: site.phoneTel, sameAs: [site.instagram, site.facebook], description: site.description,
           image: ogImage, logo: site.url + "/brand/ptpn-lockup.png", priceRange:"£32.50-£54 per session", currenciesAccepted:"GBP", paymentAccepted:"Cash, Bank transfer",
-          slogan:"Be fit", address:{"@type":"PostalAddress", addressLocality:"Enfield", addressRegion:"London", addressCountry:"GB"},
+          slogan:"Be fit", address:{"@type":"PostalAddress", streetAddress: site.street, addressLocality:"Enfield", addressRegion:"London", postalCode: site.postcode, addressCountry:"GB"}, geo:{"@type":"GeoCoordinates", latitude: site.geo.lat, longitude: site.geo.lng},
           areaServed:{"@type":"Place", name:"Bush Hill Park, Enfield, London"},
           employee:{"@id": site.url + "/#pedro"},
           hasOfferCatalog:{"@type":"OfferCatalog", name:"Personal training packages", itemListElement: packages.map(p => ({

@@ -62,6 +62,8 @@ const baseSchema: Record<string, unknown>[] = [
     logo: new URL('/brand/ptpn-lockup.png', Astro.site).href,
     priceRange: '££',
     currenciesAccepted: 'GBP',
+    address: { '@type': 'PostalAddress', streetAddress: site.street, addressLocality: 'Enfield', addressRegion: 'London', postalCode: site.postcode, addressCountry: 'GB' },
+    geo: { '@type': 'GeoCoordinates', latitude: site.geo.lat, longitude: site.geo.lng },
     areaServed: {
       '@type': 'Place',
       name: 'Bush Hill Park, Enfield, London',

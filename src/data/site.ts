@@ -17,8 +17,11 @@ export const site = {
   title: 'Personal Trainer in Enfield | PTPN Personal Training',
   description:
     'One-to-one personal trainer in Enfield. Your plan, your progress and your coach in one app. Packages from £32.50 a session. Book a free consultation.',
-  // Set to the real business address before launch if it should appear publicly.
-  address: null as string | null,
+  // Business address as listed on Google Maps (street, postcode).
+  address: 'Main Ave, Enfield EN1 1DS' as string | null,
+  street: 'Main Ave',
+  postcode: 'EN1 1DS',
+  geo: { lat: 51.6450697, lng: -0.0636778 },
 };
 
 export const coach = {
@@ -189,7 +192,7 @@ export const faqs = [
   },
   {
     q: 'Where do we train?',
-    a: 'In a boutique gym that I manage in Bush Hill Park, Enfield. Get in touch and I will confirm the exact address and the best time to visit.',
+    a: 'In a boutique gym that I manage in Bush Hill Park, Enfield. The address is Main Ave, Enfield EN1 1DS. Get in touch and I will confirm the best time to visit.',
   },
   {
     q: 'Is the app extra?',

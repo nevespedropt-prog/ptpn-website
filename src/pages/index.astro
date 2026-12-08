@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { site, coach, faqs } from '../data/site';
+import { site, coach, packages } from '../data/site';
 import Packages from '../components/Packages.astro';
 import Testimonials from '../components/Testimonials.astro';
 import Faq from '../components/Faq.astro';
@@ -26,26 +26,44 @@ const ogImage = new URL('/images/hero-bench.jpg', Astro.site).href;
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonical} />
 <meta property="og:image" content={ogImage} />
+<meta property="og:image:width" content="2000" />
+<meta property="og:image:height" content="1331" />
+<meta property="og:image:alt" content="Pedro, personal trainer in Enfield, seated in the gym" />
+<meta property="og:site_name" content="PTPN" />
+<meta property="og:locale" content="en_GB" />
+<link rel="preload" as="image" href="./images/hero-bench.webp" type="image/webp" fetchpriority="high" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={ogImage} />
+<meta name="twitter:image:alt" content="Pedro, personal trainer in Enfield, seated in the gym" />
 <meta name="theme-color" content="#08080a" />
     <script type="application/ld+json" set:html={JSON.stringify({
-      "@context":"https://schema.org","@type":"HealthAndBeautyBusiness",
-      "@id": site.url + "/#business", name:"PTPN Personal Training", alternateName:"PTPN Be fit",
-      url: site.url, email: site.email, telephone: site.phoneTel, sameAs: [site.instagram, site.facebook], description: site.description,
-      image: ogImage, priceRange:"£32.50-£54 per session", currenciesAccepted:"GBP", paymentAccepted:"Cash, Bank transfer",
-      slogan:"Be fit", areaServed:{"@type":"Place", name:"Bush Hill Park, Enfield, London"},
-      employee:{"@type":"Person", name:"Pedro", jobTitle:"Personal Trainer", worksFor:{"@id": site.url + "/#business"}},
-    })} />
-    <script type="application/ld+json" set:html={JSON.stringify({
-      "@context":"https://schema.org","@type":"FAQPage",
-      mainEntity: faqs.map(f => ({"@type":"Question", name:f.q, acceptedAnswer:{"@type":"Answer", text:f.a}}))
+      "@context":"https://schema.org","@graph":[
+        {
+          "@type":"HealthAndBeautyBusiness", "@id": site.url + "/#business", name:"PTPN Personal Training", alternateName:"PTPN Be fit",
+          url: site.url, email: site.email, telephone: site.phoneTel, sameAs: [site.instagram, site.facebook], description: site.description,
+          image: ogImage, logo: site.url + "/brand/ptpn-lockup.png", priceRange:"£32.50-£54 per session", currenciesAccepted:"GBP", paymentAccepted:"Cash, Bank transfer",
+          slogan:"Be fit", address:{"@type":"PostalAddress", streetAddress: site.street, addressLocality:"Enfield", addressRegion:"London", postalCode: site.postcode, addressCountry:"GB"}, geo:{"@type":"GeoCoordinates", latitude: site.geo.lat, longitude: site.geo.lng},
+          areaServed:{"@type":"Place", name:"Bush Hill Park, Enfield, London"},
+          employee:{"@id": site.url + "/#pedro"},
+          hasOfferCatalog:{"@type":"OfferCatalog", name:"Personal training packages", itemListElement: packages.map(p => ({
+            "@type":"Offer", name:`${p.name}: ${p.sessions} x ${p.minutes} minute personal training sessions`, description:p.tagline,
+            price:String(p.total), priceCurrency:"GBP", url: site.url + "/#packages",
+            itemOffered:{"@type":"Service", name:`${p.name} personal training package`, serviceType:"Personal training", provider:{"@id": site.url + "/#business"}, areaServed:"Enfield, London"}
+          }))}
+        },
+        {
+          "@type":"Person", "@id": site.url + "/#pedro", name:"Pedro", jobTitle:"Personal Trainer", description: coach.intro,
+          worksFor:{"@id": site.url + "/#business"}, knowsAbout: coach.specialisms, sameAs: [site.instagram, site.facebook]
+        },
+        { "@type":"WebSite", "@id": site.url + "/#website", url: site.url, name:"PTPN", inLanguage:"en-GB", publisher:{"@id": site.url + "/#business"} }
+      ]
     })} />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,300..700&family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,300..700&family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,300..700&family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" /></noscript>
 <style is:global>
 :root{
   --bg:#08080a; --bg-2:#0c0c0f; --bg-3:#101013;
@@ -59,6 +77,7 @@ const ogImage = new URL('/images/hero-bench.jpg', Astro.site).href;
 *{box-sizing:border-box;margin:0;padding:0}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
+picture{display:contents}
 html{scroll-behavior:auto}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 body.locked{overflow:hidden;height:100vh}
@@ -437,7 +456,7 @@ footer li{margin:0}
 
 <!-- ================= HERO ================= -->
 <section class="hero">
-  <div class="hero__media" id="heroMedia"><img id="heroImg" src="./images/hero-bench.jpg" alt="Pedro, personal trainer, seated in the gym"></div>
+  <div class="hero__media" id="heroMedia"><picture><source srcset="./images/hero-bench.webp" type="image/webp"><img id="heroImg" src="./images/hero-bench.jpg" width="2000" height="1331" fetchpriority="high" decoding="async" alt="Pedro, personal trainer in Enfield, seated in the gym"></picture></div>
   <div class="wrap hero__in">
     <h1>
       <span class="mask"><span class="ln">Coaching that</span></span>
@@ -488,7 +507,7 @@ footer li{margin:0}
 
 <!-- ================= COACH ================= -->
 <div class="split" id="coach">
-  <div class="split__media"><img id="coachImg" src="./images/coach-boxing-portrait.jpg" alt="Pedro in boxing gloves, leaning on a heavy bag"></div>
+  <div class="split__media"><picture><source srcset="./images/coach-boxing-portrait.webp" type="image/webp"><img id="coachImg" src="./images/coach-boxing-portrait.jpg" width="1331" height="2000" loading="lazy" decoding="async" alt="Pedro, Level 3 personal trainer, in boxing gloves leaning on a heavy bag"></picture></div>
   <div class="split__copy">
     <span class="eyebrow rv">Your coach</span>
     <h2 class="split-h" style="margin-top:20px">{coach.headline}</h2>

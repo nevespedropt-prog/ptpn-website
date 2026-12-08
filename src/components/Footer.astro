@@ -33,7 +33,7 @@ const year = new Date().getFullYear();
           <li><a href={site.instagram} rel="noopener">Instagram</a></li>
           <li><a href={site.facebook} rel="noopener">Facebook</a></li>
           <li><a href={up + "#contact"}>Free consultation</a></li>
-          <li>{site.area}</li>
+          <li>{site.address ? `${site.address}` : site.area}</li>
         </ul>
       </div>
 
